@@ -1,16 +1,23 @@
 # bradymholt/homebrew-tap
 
-Homebrew formulae for [Shipyard](https://github.com/bradymholt/shipyard).
+Homebrew formulae by [@bradymholt](https://github.com/bradymholt).
 
-## Install
+```bash
+brew tap bradymholt/tap
+```
+
+## Formulae
+
+| Formula | Description |
+| --- | --- |
+| [shipyard](#shipyard) | Local dashboard for your Git branches and GitHub pull requests |
+
+## shipyard
+
+[Shipyard](https://github.com/bradymholt/shipyard)
 
 ```bash
 brew install bradymholt/tap/shipyard
-```
-
-## Run at login
-
-```bash
 brew services start shipyard
 ```
 
