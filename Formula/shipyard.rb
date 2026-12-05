@@ -11,7 +11,7 @@ class Shipyard < Formula
     libexec.install Dir["*"]
     (bin/"shipyard").write <<~SH
       #!/bin/bash
-      exec "#{Formula["python@3"].opt_bin}/python3" "#{libexec}/shipyard.py" "$@"
+      exec "#{formula_opt_bin("python@3")}/python3" "#{libexec}/shipyard.py" "$@"
     SH
   end
 
