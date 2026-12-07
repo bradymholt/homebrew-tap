@@ -1,0 +1,36 @@
+name: Update shipyard
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Point the formula at shipyard's latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release view --repo bradymholt/shipyard --json tagName -q .tagName)
+          url="https://github.com/bradymholt/shipyard/archive/refs/tags/${tag}.tar.gz"
+          formula=Formula/shipyard.rb
+          if grep -qF "$url" "$formula"; then
+            echo "The formula already points at $tag"
+            exit 0
+          fi
+          sha=$(curl -fsSL "$url" | sha256sum | cut -d' ' -f1)
+          sed -i -E \
+            -e "s|^  url \".*\"|  url \"${url}\"|" \
+            -e "s|^  sha256 \".*\"|  sha256 \"${sha}\"|" \
+            -e '/^  revision [0-9]+$/d' \
+            "$formula"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -am "shipyard ${tag#v}"
+          git push
