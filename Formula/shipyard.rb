@@ -1,8 +1,8 @@
 class Shipyard < Formula
   desc "Local dashboard for your Git branches and GitHub pull requests"
   homepage "https://github.com/bradymholt/shipyard"
-  url "https://github.com/bradymholt/shipyard/archive/refs/tags/v1.0.2.tar.gz"
-  sha256 "19ecd2eaa84f22e35b8fa495989449cf74bab09e2d5e82d9038c781d68467655"
+  url "https://github.com/bradymholt/shipyard/archive/refs/tags/v1.0.3.tar.gz"
+  sha256 "1a52e4feadeefa80329ee1445f3b8210e96eacb95d40686cce4f826f68e1aa0a"
   license "MIT"
 
   depends_on "gh"
